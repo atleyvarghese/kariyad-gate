@@ -1,7 +1,19 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Rail Gate has moved</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="0;url=https://atleyvarghese.github.io/rail-gate/">
-<link rel="canonical" href="https://atleyvarghese.github.io/rail-gate/">
-<script>location.replace('https://atleyvarghese.github.io/rail-gate/')</script></head>
-<body><p>This page has moved to <a href="https://atleyvarghese.github.io/rail-gate/">Rail Gate</a>.</p></body></html>
+<html lang="en"><head><meta charset="utf-8"><title>Railway gates has moved to Ariyam</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://ariyam.pages.dev/gate/">
+<noscript><meta http-equiv="refresh" content="0;url=https://ariyam.pages.dev/gate/"></noscript>
+<style>body{font:18px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 18px}button{font:inherit;padding:10px 16px;min-height:44px}</style></head>
+<body><h1>This page has moved</h1><p>The new address is <a href="https://ariyam.pages.dev/gate/">ariyam.pages.dev/gate</a>.</p>
+<div id="old" hidden><p>You have gate reports saved here. They do not move across, so copy them first if you need them.</p><button id="copy" type="button">Copy my reports</button> <span id="say" role="status"></span></div>
+<script>
+let r = []
+try { r = JSON.parse(localStorage.getItem('kariyad-reports-v1') || '[]') } catch {}
+if (!r.length) location.replace('https://ariyam.pages.dev/gate/')
+else {
+  document.getElementById('old').hidden = false
+  document.getElementById('copy').onclick = async () => {
+    const t = r.map((x) => [new Date(x.at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }), x.type, x.gate || 'Kariyad', 'predicted: ' + (x.next || 'none')].join(' | ')).join('\n')
+    try { await navigator.clipboard.writeText(t); document.getElementById('say').textContent = 'Copied' } catch { document.getElementById('say').textContent = 'Copying was blocked' }
+  }
+}
+</script></body></html>
